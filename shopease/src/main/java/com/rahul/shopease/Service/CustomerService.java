@@ -5,6 +5,7 @@ import com.rahul.shopease.DTO.Request.CustomerRequest;
 import com.rahul.shopease.DTO.Request.CustomerUpdateRequest;
 import com.rahul.shopease.DTO.Response.CustomerResponse;
 import com.rahul.shopease.Entity.Customer;
+import com.rahul.shopease.Enum.Role;
 import com.rahul.shopease.Exception.CustomerNotFoundException;
 import com.rahul.shopease.Repository.CustomerRepository;
 import com.rahul.shopease.Transformer.CustomerTrnasformer;
@@ -25,6 +26,7 @@ public class CustomerService {
     //Add Customer
     public CustomerResponse addCustomer(CustomerRequest customerRequest){
         Customer customer = CustomerTrnasformer.requestToCustomer(customerRequest);
+        customer.setRole(Role.CUSTOMER);
         Customer  savedCustomer=customerRepository.save(customer);
         return CustomerTrnasformer.customerToResponse(savedCustomer);
     }

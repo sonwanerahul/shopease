@@ -6,7 +6,6 @@ import com.rahul.shopease.DTO.Request.CustomerUpdateRequest;
 import com.rahul.shopease.DTO.Response.CustomerResponse;
 import com.rahul.shopease.Service.CustomerService;
 import jakarta.validation.Valid;
-import lombok.extern.log4j.Log4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
